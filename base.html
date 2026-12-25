@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance register</title><link rel="stylesheet" href="/static/style.css"><body>
+{% if g.user %}<nav><a href="/">Classes</a><a href="/reports">Reports</a>{% if g.user.role=='admin' %}<a href="/manage">Manage</a>{% endif %}
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Sign out</button></form></nav>{% endif %}
+<main>{% for m in get_flashed_messages() %}<p class="msg" role="status">{{m}}</p>{% endfor %}{% block body %}{% endblock %}</main>

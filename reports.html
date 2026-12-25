@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<h1>Reports</h1>
+<form class="stack"><label>Report <select name="kind">{% for v,l in [('summary','Student and class summary'),('daily','Daily register'),('defaulters','Below threshold'),('corrections','Correction history')] %}<option value="{{v}}" {% if v==kind %}selected{% endif %}>{{l}}</option>{% endfor %}</select></label>
+<label>Class <select name="class_id">{% for k in classes %}<option value="{{k.class_id}}" {% if k.class_id==cid %}selected{% endif %}>{{k.class_name}} {{k.section}}</option>{% endfor %}</select></label>
+<label>From <input type="date" name="start" value="{{start}}"></label><label>To <input type="date" name="end" value="{{end}}"></label>
+<label>Threshold % <input type="number" name="threshold" value="{{limit}}"></label>
+<button>Show report</button><button name="export" value="1" class="alt">Download CSV</button></form>
+<p>{{start}} to {{end}}. {{policy}} Generated {{generated}}.</p>
+<div class="scroll"><table><tr>{% for h in head %}<th>{{h}}</th>{% endfor %}</tr>{% for r in rows %}<tr>{% for v in r %}<td>{{v}}</td>{% endfor %}</tr>{% endfor %}</table></div>
+{% if not rows %}<p>No records for this selection.</p>{% endif %}{% endblock %}

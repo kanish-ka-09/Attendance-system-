@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Manage</h1>
+{% macro top(w) %}<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="what" value="{{w}}">{% endmacro %}
+<h2>Add student</h2><form method="post" class="stack">{{top('student')}}<label>Roll number <input name="roll_no" required></label><label>Name <input name="name" required></label>
+<label>Class <select name="class_id">{% for k in classes %}<option value="{{k.class_id}}">{{k.class_name}} {{k.section}}</option>{% endfor %}</select></label><button>Add student</button></form>
+<h2>Add teacher</h2><form method="post" class="stack">{{top('teacher')}}<label>Username <input name="username" required></label><label>Password <input type="password" name="password" minlength="8" required></label><button>Add teacher</button></form>
+<h2>Add class</h2><form method="post" class="stack">{{top('class')}}<label>Class name <input name="class_name" required></label><label>Section <input name="section" required></label><label>Academic year <input name="year" required></label>
+<label>Teacher <select name="teacher_id">{% for t in teachers %}<option value="{{t.user_id}}">{{t.username}}</option>{% endfor %}</select></label><button>Add class</button></form>{% endblock %}

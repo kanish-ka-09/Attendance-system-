@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}<h1>{{k.class_name}} {{k.section}}, {{s.session_date}}</h1><p>State: {{s.state}}</p>
+{% set admin = g.user.role=='admin' %}{% set final = s.state in ['SUBMITTED','LOCKED'] %}
+{% set ro = s.state=='CANCELLED' or (final and not admin) %}
+<form method="post" action="/attendance/{{s.session_id}}" id="register"><input type="hidden" name="csrf" value="{{session.csrf}}">
+{% if not ro %}<button type="button" id="all">Mark all present</button>{% endif %}
+{% for st in students %}<fieldset {% if ro %}disabled{% endif %}><legend>{{st.roll_no}}. {{st.name}}</legend>
+{% for v in statuses %}<label><input type="radio" name="s_{{st.student_id}}" value="{{v}}" {% if marks.get(st.student_id)==v %}checked{% endif %}><span>{{v.replace('_',' ').title()}}</span></label>{% endfor %}</fieldset>
+{% else %}<p>No active students. Ask an admin to add them.</p>{% endfor %}
+<p id="counts" aria-live="polite"></p>
+{% if final and admin %}<label>Reason for correction <input name="reason" required></label><button>Save correction</button>
+{% elif not ro %}<button name="action" value="draft" class="alt">Save draft</button> <button name="action" value="submit" id="submit">Submit register</button>{% endif %}</form>
+{% if admin and s.state!='CANCELLED' %}{% for state,label in [('LOCKED','Lock'),('CANCELLED','Cancel session')] %}
+<form method="post" action="/session/{{s.session_id}}/{{state}}" onsubmit="return confirm('{{label}}?')" class="inline"><input type="hidden" name="csrf" value="{{session.csrf}}"><button class="alt">{{label}}</button></form>{% endfor %}{% endif %}
+<script src="/static/attendance.js"></script>{% endblock %}
